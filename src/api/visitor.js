@@ -52,7 +52,6 @@ const request = async (method, url, data = {}) => {
         // 发起请求
         const response = await service(config)
         const responseData = response.data
-
         // ========== 核心适配：兼容两种响应格式 ==========
         let code, msg, resData;
         // 1. POST请求：JSON-RPC格式（result嵌套）
@@ -121,11 +120,20 @@ export const getVisitorApplyDetail = (apply_no) => {
     return request('post', '/wechat/applyDetail', apply_no)
 }
 
+// 发送手机验证码
+export const getVerifyCode = (data) => {
+    return request('post', '/wechat/getVerifyCode', data)
+}
+// 验证手机验证码
+export const verifiedCode = (data) => {
+    return request('post', '/wechat/verifiedCode', data)
+}
 export default {
     searchContact,
     getFormArea,
     getFormReason,
     submitApply,
     getVisitorApplyList,
-    getVisitorApplyDetail
+    getVisitorApplyDetail,
+    getVerifyCode
 }

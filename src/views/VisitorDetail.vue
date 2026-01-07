@@ -32,74 +32,89 @@
           </div>
         </div>
 
-        <!-- 访客信息 -->
-        <div class="info-card">
-          <h3 class="card-title">访客信息</h3>
-          <div class="info-item">
-            <span class="label">访客姓名：</span>
-            <span class="value">{{ detail.visitor_name }}</span>
+        <!-- 拜访信息（可折叠） -->
+        <div class="info-card foldable-card">
+          <div class="card-header" @click="toggleFold('visit')">
+            <h3 class="card-title">拜访信息</h3>
+            <span class="fold-icon">{{ foldStatus.visit ? '▲' : '▼' }}</span>
           </div>
-          <div class="info-item">
-            <span class="label">手机号：</span>
-            <span class="value">{{ detail.visitor_phone }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">身份证号：</span>
-            <span class="value">{{ detail.visitor_idcard || '未填写' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">访客单位：</span>
-            <span class="value">{{ detail.visitor_company }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">来访人数：</span>
-            <span class="value">{{ detail.num_visitor }} 人</span>
-          </div>
-        </div>
-
-        <!-- 拜访信息 -->
-        <div class="info-card">
-          <h3 class="card-title">拜访信息</h3>
-          <div class="info-item">
-            <span class="label">拜访人：</span>
-            <span class="value">{{ detail.interviewee || '未知' }}（{{ detail.host_department || '未知部门' }}）</span>
-          </div>
-          <div class="info-item">
-            <span class="label">拜访区域：</span>
-            <span class="value">{{ detail.area_names || '未选择' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">拜访时间：</span>
-            <span class="value">{{ formatDateTime(detail.plan_visit_time) }} 至 {{ formatDateTime(detail.plan_leave_time) }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">来访事由：</span>
-            <span class="value">{{ detail.reason || '未选择' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">车牌号：</span>
-            <span class="value">{{ detail.vehicle_list?.join('、') || '未填写' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">备注：</span>
-            <span class="value">无</span>
+          <div class="card-body" :class="{ folded: foldStatus.visit }">
+            <div class="info-item">
+              <span class="label">拜访人：</span>
+              <span class="value">{{ detail.interviewee || '未知' }}（{{ detail.host_department || '未知部门' }}）</span>
+            </div>
+            <div class="info-item">
+              <span class="label">拜访区域：</span>
+              <span class="value">{{ detail.area_names || '未选择' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">拜访时间：</span>
+              <span class="value">{{ formatDateTime(detail.plan_visit_time) }} 至 {{ formatDateTime(detail.plan_leave_time) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">来访事由：</span>
+              <span class="value">{{ detail.reason || '未选择' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">车牌号：</span>
+              <span class="value">{{ detail.vehicle_list?.join('、') || '未填写' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">备注：</span>
+              <span class="value">无</span>
+            </div>
           </div>
         </div>
 
-        <!-- 申请信息 -->
-        <div class="info-card">
-          <h3 class="card-title">申请信息</h3>
-          <div class="info-item">
-            <span class="label">申请编号：</span>
-            <span class="value">{{ detail.no || '无' }}</span>
+        <!-- 访客信息（可折叠） -->
+        <div class="info-card foldable-card">
+          <div class="card-header" @click="toggleFold('visitor')">
+            <h3 class="card-title">访客信息</h3>
+            <span class="fold-icon">{{ foldStatus.visitor ? '▲' : '▼' }}</span>
           </div>
-          <div class="info-item">
-            <span class="label">申请日期：</span>
-            <span class="value">{{ formatDateTime(detail.apply_time) || '未知' }}</span>
+          <div class="card-body" :class="{ folded: foldStatus.visitor }">
+            <div class="info-item">
+              <span class="label">访客姓名：</span>
+              <span class="value">{{ detail.visitor_name }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">手机号：</span>
+              <span class="value">{{ detail.visitor_phone }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">身份证号：</span>
+              <span class="value">{{ detail.visitor_idcard || '未填写' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">访客单位：</span>
+              <span class="value">{{ detail.visitor_company }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">来访人数：</span>
+              <span class="value">{{ detail.num_visitor }} 人</span>
+            </div>
           </div>
-          <div class="info-item">
-            <span class="label">申请状态：</span>
-            <span class="value status-tag" :class="detail.status">{{ statusMap[detail.status] || '未知状态' }}</span>
+        </div>
+
+        <!-- 申请信息（可折叠） -->
+        <div class="info-card foldable-card">
+          <div class="card-header" @click="toggleFold('apply')">
+            <h3 class="card-title">申请信息</h3>
+            <span class="fold-icon">{{ foldStatus.apply ? '▲' : '▼' }}</span>
+          </div>
+          <div class="card-body" :class="{ folded: foldStatus.apply }">
+            <div class="info-item">
+              <span class="label">申请编号：</span>
+              <span class="value">{{ detail.no || '无' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">申请日期：</span>
+              <span class="value">{{ formatDateTime(detail.apply_time) || '未知' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">申请状态：</span>
+              <span class="value status-tag" :class="detail.status">{{ statusMap[detail.status] || '未知状态' }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -123,6 +138,12 @@ const applyNo = route.query.no || route.params.no
 const isLoading = ref(false) // 加载状态
 const detail = ref(null) // 详情数据
 const qrcodeBase64 = ref('') // 存储本地生成的二维码base64
+// 新增：折叠状态管理（默认全部展开）
+const foldStatus = ref({
+  visitor: false, // 访客信息：false=展开，true=折叠
+  visit: false,   // 拜访信息：false=展开，true=折叠
+  apply: false    // 申请信息：false=展开，true=折叠
+})
 
 // ========== 状态映射（和后端约定） ==========
 const statusMap = {
@@ -139,6 +160,11 @@ const isExpired = computed(() => {
   // 对比当前时间和计划离开时间
   return new Date() > new Date(detail.value.plan_leave_time)
 })
+
+// ========== 新增：切换折叠状态方法 ==========
+const toggleFold = (type) => {
+  foldStatus.value[type] = !foldStatus.value[type]
+}
 
 // ========== 核心：本地生成二维码 ==========
 const generateQrcode = async (content) => {
@@ -196,190 +222,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.visitor-detail-page {
-  min-height: 100vh;
-  background-color: #f8f9fa;
-  font-size: 14px;
-  color: #333;
-}
+@import '@/assets/static/css/detail.css';
 
-.page-header {
-  display: flex;
-  align-items: center;
-  padding: 15px 20px;
-  background-color: #2c64c8;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
 
-.back-btn {
-  padding: 6px 12px;
-  background-color: transparent;
-  color: #fff;
-  border: 1px solid #fff;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-  margin-right: 15px;
-}
-
-.back-btn:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.page-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.detail-container {
-  padding: 20px;
-}
-
-.loading {
-  text-align: center;
-  padding: 50px 0;
-  color: #999;
-  font-size: 16px;
-}
-
-.detail-content {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-/* 二维码/状态区域 */
-.qrcode-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 30px 0;
-  position: relative;
-}
-
-.qrcode-container {
-  position: relative;
-}
-
-.qrcode-img {
-  width: 200px;
-  height: 200px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-}
-
-.qrcode-placeholder {
-  width: 200px;
-  height: 200px;
-  border: 1px dashed #e0e0e0;
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #999;
-}
-
-.expired-tag {
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  background-color: #f44336;
-  color: #fff;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.status-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.status-icon {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.status-icon.pending {
-  background-color: #fff7e6;
-  color: #ff9800;
-  border: 2px solid #ff9800;
-}
-
-.status-icon.rejected {
-  background-color: #ffebee;
-  color: #f44336;
-  border: 2px solid #f44336;
-}
-
-.status-icon.approved {
-  background-color: #e8f5e9;
-  color: #4caf50;
-  border: 2px solid #4caf50;
-}
-
-/* 信息卡片 */
-.info-card {
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-}
-
-.card-title {
-  margin: 0 0 15px 0;
-  font-size: 16px;
-  font-weight: 500;
-  color: #2c64c8;
-  border-bottom: 1px solid #f5f5f5;
-  padding-bottom: 8px;
-}
-
-.info-item {
-  display: flex;
-  margin-bottom: 10px;
-  line-height: 1.5;
-}
-
-.label {
-  width: 100px;
-  color: #666;
-  flex-shrink: 0;
-}
-
-.value {
-  //flex: 1;
-  color: #333;
-}
-
-.status-tag {
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-}
-
-.status-tag.pending {
-  background-color: #fff7e6;
-  color: #ff9800;
-}
-
-.status-tag.approved {
-  background-color: #e8f5e9;
-  color: #4caf50;
-}
-
-.status-tag.rejected {
-  background-color: #ffebee;
-  color: #f44336;
-}
 </style>

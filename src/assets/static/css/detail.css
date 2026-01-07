@@ -1,0 +1,240 @@
+/* src/styles/visitor-detail-common.css */
+.visitor-detail-page {
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    font-size: 14px;
+    color: #333;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #2c64c8;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn {
+    padding: 6px 12px;
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+.back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.page-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.detail-container {
+    padding: 20px;
+}
+
+.loading {
+    text-align: center;
+    padding: 50px 0;
+    color: #999;
+    font-size: 16px;
+}
+
+.error-tip {
+    text-align: center;
+    padding: 50px 0;
+    color: #f44336;
+    font-size: 16px;
+}
+
+.detail-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 二维码/状态区域 */
+.qrcode-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    position: relative;
+}
+
+.qrcode-container {
+    position: relative;
+}
+
+.qrcode-img {
+    width: 200px;
+    height: 200px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.qrcode-placeholder {
+    width: 200px;
+    height: 200px;
+    border: 1px dashed #e0e0e0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+}
+
+.expired-tag {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #f44336;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.status-icon {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.status-icon.pending {
+    background-color: #fff7e6;
+    color: #ff9800;
+    border: 2px solid #ff9800;
+}
+
+.status-icon.rejected {
+    background-color: #ffebee;
+    color: #f44336;
+    border: 2px solid #f44336;
+}
+
+.status-icon.approved {
+    background-color: #e8f5e9;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+}
+
+/* 信息卡片 */
+.info-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+    margin: 0 0 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #2c64c8;
+    /*border-bottom: 1px solid #f5f5f5;*/
+    padding-bottom: 0px;
+}
+
+.info-item {
+    display: flex;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.label {
+    width: 100px;
+    color: #666;
+    flex-shrink: 0;
+}
+
+.value {
+    flex: 1;
+    color: #333;
+}
+
+.status-tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.status-tag.pending {
+    background-color: #fff7e6;
+    color: #ff9800;
+}
+
+.status-tag.approved {
+    background-color: #e8f5e9;
+    color: #4caf50;
+}
+
+.status-tag.rejected {
+    background-color: #ffebee;
+    color: #f44336;
+}
+
+/* 折叠卡片专属样式（不影响原有detail.css） */
+.foldable-card {
+    position: relative;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.foldable-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.foldable-card .card-header:hover {
+    transition: background-color 0.2s ease;
+}
+
+.foldable-card .fold-icon {
+    font-size: 14px;
+    color: #6c757d;
+    transition: transform 0.2s ease;
+}
+
+.foldable-card .card-body {
+    padding: 20px 0;
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+    max-height: 2000px; /* 足够大的高度容纳所有内容 */
+    overflow: hidden;
+}
+
+/* 折叠状态样式 */
+.foldable-card .card-body.folded {
+    max-height: 0;
+    padding: 0;
+}
+
+/* 保持原有样式兼容性 */
+.foldable-card .info-item {
+    margin-bottom: 8px;
+}
+
+.foldable-card .info-item:last-child {
+    margin-bottom: 0;
+}

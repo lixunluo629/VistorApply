@@ -1,12 +1,20 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import VisitorApply from '@/views/VisitorApply.vue'
-import VisitorList from '@/views/VisitorList.vue'
-import VisitorDetail from '@/views/VisitorDetail.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import VisitorApply from '@/views/VisitorApply.vue';
+import VisitorList from '@/views/VisitorList.vue';
+import VisitorDetail from '@/views/VisitorDetail.vue';
+import VisitorLogin from "@/views/VisitorLogin.vue";
+import VisitorDetail2 from "@/views/VisitorDetail2.vue";
 
 const routes = [
     {
         path: '/', // 对应基础路径 /apply/ 的根
-        redirect: '/apply' // 移除重定向到/apply，改为定向到自身（或直接设置默认路由为apply）
+        redirect: '/login' // 移除重定向到/apply，改为定向到自身（或直接设置默认路由为apply）
+    },
+    {
+        path: '/login',
+        name: 'Login',
+        component: VisitorLogin,
+        meta: { title: '登录页面'}
     },
     {
         path: '/apply', // 直接将apply作为基础路径下的根路由
@@ -26,6 +34,11 @@ const routes = [
         component: VisitorDetail,
         meta: { title: '申请详情' },
         props: true
+    },
+    {
+        path: '/detail2/:code', // 路径参数 code
+        name: 'VisitorDetail2',
+        component: VisitorDetail2
     },
     {
         path: '/callback', // 对应 url/apply/callback
@@ -50,7 +63,7 @@ router.beforeEach((to, from, next) => {
         const { token } = to.query
         if (token) {
             localStorage.setItem('visitor_token', token)
-            next('/') // 跳转到基础路径下的根（即/apply/，对应VisitorApply组件）
+            next('/apply') // 跳转到基础路径下的根（即/apply/，对应VisitorApply组件）
         } else {
             alert('参数缺失，无法完成验证')
             next('/')
