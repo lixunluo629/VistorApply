@@ -220,7 +220,7 @@ const fetchDetail = async () => {
     } else {
       detail.value = null
     }
-    console.log('公开详情数据：', res)
+    // console.log('公开详情数据：', res)
 
     // 补充：若后端未返回status字段，临时设置
     if (detail.value && !detail.value.status) {

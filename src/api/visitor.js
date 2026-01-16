@@ -1,4 +1,5 @@
 import axios from 'axios'
+import router from '@/router'
 
 // 把 token 存在 localStorage 中，key 为 'visitor_token'
 const getToken = () => {
@@ -70,7 +71,9 @@ const request = async (method, url, data = {}) => {
 
         // 统一错误判断
         if (code !== 0) {
-            throw new Error(msg || '接口请求失败')
+            const error = new Error(msg || '接口请求失败')
+            error.code = code // 给错误对象挂载code属性
+            throw error
         }
         return resData // 成功直接返回业务data
 
@@ -85,7 +88,28 @@ const request = async (method, url, data = {}) => {
         else if (error.response?.data) {
             errMsg = error.response.data.msg || errMsg;
         }
-        console.info(`${errMsg}请求失败[${url}]：`, error);
+        // console.info(`${errMsg}请求失败[${url}]：`, error);
+        alert(errMsg);
+
+        // 2. 401错误跳转到登录页（兼容不同路由使用方式）
+        const is401 = error.code === 401 ||
+            error.response?.data?.code === 401 ||
+            (error.response?.data?.result?.code === 401);
+        if (is401) {
+            // 清除无效token
+            localStorage.removeItem('token');
+            sessionStorage.removeItem('token');
+
+            if (router && typeof router.push === 'function') {
+                router.push({ name: 'Login' }).catch(() => {
+                    // 兜底：直接页面跳转（对应 /apply/login）
+                    window.location.href = '/apply/login';
+                });
+            } else {
+                // 纯前端跳转（最终兜底）
+                window.location.href = '/apply/login';
+            }
+        }
         throw error; // 抛出错误让上层处理
     }
 }

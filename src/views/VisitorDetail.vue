@@ -178,7 +178,7 @@ const generateQrcode = async (content) => {
     })
     qrcodeBase64.value = base64
   } catch (error) {
-    console.error('二维码生成失败：', error)
+    // console.error('二维码生成失败：', error)
     alert('二维码生成失败，请重试')
   }
 }
@@ -196,7 +196,7 @@ const fetchDetail = async () => {
     // 调用详情接口
     const res = await getVisitorApplyDetail({no: applyNo})
     detail.value = res
-    console.log('详情数据：', res)
+    // console.log('详情数据：', res)
 
     // 补充：若后端未返回status字段，临时设置（需和后端确认状态来源）
     if (!detail.value.status) {

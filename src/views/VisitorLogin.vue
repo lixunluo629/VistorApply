@@ -102,7 +102,7 @@ const getCode = async () => {
 
   const res = await getVerifyCode({phone_number:phone.value});
   console.log(res)
-  if(res.code !== 0){
+  if(res.code !== 'OK'){
     codeErrorMessage.value = '验证码发送失败，请重试';
     countdown.value = 0;
     clearInterval(countdownTimer);

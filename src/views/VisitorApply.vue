@@ -648,7 +648,7 @@ const handleSubmit = async () => {
     const invalidPlate = form.plateNumbers.find(item =>
         !validatePlateNumber(item)
     );
-    console.log(invalidPlate)
+
     if (invalidPlate) {
       alert('车牌号格式错误！普通车牌需填写7位（如粤A12345），新能源车牌需填写8位（如粤A123456）');
       return;
@@ -702,7 +702,6 @@ const handleSubmit = async () => {
     photo: uploadedImage.value
   };
   const data = await submitApply(submitData);
-  console.log('提交的表单数据：', submitData);
   if(data){
     alert('申请提交成功！');
   }
@@ -719,7 +718,7 @@ const initVisitorList = async () => {
     visitorList.value = [];
     visitorInited.value = true; // 标记已初始化
   } catch (error) {
-    console.info('初始化拜访人列表失败：', error);
+    // console.info('初始化拜访人列表失败：', error);
     visitorList.value = [];
   } finally {
     isVisitorLoading.value = false;
@@ -736,7 +735,7 @@ const searchVisitors = async (keyword) => {
         visitorList.value = data || [];
       } else visitorList.value = [];
     } catch (error) {
-      console.info('搜索拜访人失败：', error);
+      // console.info('搜索拜访人失败：', error);
       visitorList.value = [];
     } finally {
       isVisitorLoading.value = false;
@@ -773,7 +772,7 @@ const initAreaList = async () => {
     areaList.value = data || [];
     areaInited.value = true; // 标记已初始化
   } catch (error) {
-    console.info('初始化拜访区域列表失败：', error);
+    // console.info('初始化拜访区域列表失败：', error);
     areaList.value = [];
   } finally {
     isAreaLoading.value = false;
@@ -788,7 +787,7 @@ const searchAreas = async (keyword) => {
       const data = await getFormArea(keyword);
       areaList.value = data || [];
     } catch (error) {
-      console.info('搜索拜访区域失败：', error);
+      // console.info('搜索拜访区域失败：', error);
       areaList.value = [];
     } finally {
       isAreaLoading.value = false;
@@ -842,7 +841,7 @@ const initReasonList = async () => {
     reasonList.value = data || [];
     reasonInited.value = true; // 标记已初始化
   } catch (error) {
-    console.info('初始化来访事由列表失败：', error);
+    // console.info('初始化来访事由列表失败：', error);
     // 接口失败时提供默认选项
     reasonList.value = [
       { id: 1, name: '业务洽谈', value: 1 },
